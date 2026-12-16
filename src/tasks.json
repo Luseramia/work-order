@@ -1,0 +1,841 @@
+{
+  "asOf": "2026-12-16T16:54:00+07:00",
+  "jiraUrl": "https://sittidate-lueangon.atlassian.net/browse/",
+  "githubUrl": "https://github.com/somjai2559/",
+  "tasks": [
+    {
+      "key": "SE-661",
+      "title": "E - SJL1202 - REQUIREMENT Double-Check Phone number",
+      "status": "UAT",
+      "due": "2026-05-20",
+      "updated": "2026-10-04",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-693",
+      "title": "E-SJL1199 - เพิ่มช่องข้อมูลใหม่ในระบบแอปสินเชื่อ และ ERP",
+      "status": "UAT Fail",
+      "due": "2026-07-30",
+      "updated": "2026-10-04",
+      "parent": null,
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 1691,
+          "base": "main"
+        },
+        {
+          "repo": "erp-frontend",
+          "label": "FE",
+          "number": 950,
+          "base": "main"
+        }
+      ],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-1912",
+      "title": "SJL1790 - Dashbord ระบบงานทะเบียน",
+      "status": "Smoke Test",
+      "due": "2026-09-19",
+      "updated": "2026-11-05",
+      "parent": null,
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 2008,
+          "base": "main"
+        },
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 1971,
+          "base": "main"
+        },
+        {
+          "repo": "erp-frontend",
+          "label": "FE",
+          "number": 1139,
+          "base": "main"
+        },
+        {
+          "repo": "erp-frontend",
+          "label": "FE",
+          "number": 1109,
+          "base": "main"
+        }
+      ],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2049",
+      "title": "SJL1892 - AP>>ใบเสนอจ่าย TAX >>เปลี่ยนจุดการดึงคำอธิบาย กรณีดึง AT มาทำจ่าย จากหมายเหตุ เป็น เรื่อง",
+      "status": "Smoke Test",
+      "due": "2026-10-12",
+      "updated": "2026-11-05",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-1579",
+      "title": "SJL1695 - สถานะอนุมัติ แอพใบคำขอสินเชื่อไม่ตรงกับ สถานะอนุมัติในใบคำขอสินเชื่อบน ERP",
+      "status": "UAT Fail",
+      "due": "2026-10-12",
+      "updated": "2026-11-05",
+      "parent": null,
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 2494,
+          "base": "main"
+        }
+      ],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2366",
+      "title": "SJL2059 อัปเดตข้อมูล refdummy1 ของสัญญาเช่าซื้อในระบบ ERP ตามไฟล์แนบ",
+      "status": "smoke test fail",
+      "due": "2026-11-18",
+      "updated": "2026-12-02",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2305",
+      "title": "SJL2038 ขอให้ยก Mini Project คูปองน้ำมันเครื่องไปพร้อมกับระบบหลักสำหรับลูกค้า \"สารคุณ\"",
+      "status": "UAT",
+      "due": "2026-11-18",
+      "updated": "2026-12-02",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2365",
+      "title": "SJL2057 ขอแก้ไข Bank Ref.1 ของสัญญากฎหมายในระบบ ERP ตามไฟล์แนบ",
+      "status": "smoke test fail",
+      "due": "2026-11-18",
+      "updated": "2026-12-02",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2364",
+      "title": "SJL2055 ขอแก้ไขข้อมูล Bank Ref.1 ของสัญญาเช่าซื้อตามไฟล์แนบ",
+      "status": "smoke test fail",
+      "due": "2026-11-18",
+      "updated": "2026-11-26",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-1942",
+      "title": "SJL1800 - Dashboard สั่งซื้ออะไหล่",
+      "status": "To Do",
+      "due": "2026-11-25",
+      "updated": "2026-11-13",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2199",
+      "title": "change9",
+      "status": "To Do",
+      "due": "2026-11-25",
+      "updated": "2026-11-06",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2423",
+      "title": "SJL2149 AP_23_23 ระบบภาษีมูลค่าเพิ่ม>จัดการภาษีซื้อประจำเดือน",
+      "status": "Smoke Test",
+      "due": "2026-12-01",
+      "updated": "2026-12-16",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2404",
+      "title": "SJL2130 Change No.15-16 จัดการ NRV รถยึด (ตัวอย่าง)",
+      "status": "UAT Fail",
+      "due": "2026-12-02",
+      "updated": "2026-12-14",
+      "parent": null,
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 3038,
+          "base": "main"
+        },
+        {
+          "repo": "erp-frontend",
+          "label": "FE",
+          "number": 1702,
+          "base": "main"
+        }
+      ],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-1522",
+      "title": "SJL1655 - Requirement แยกสัญญาเช่าซื้อ 3 สัญญา",
+      "status": "To Do",
+      "due": "2026-12-02",
+      "updated": "2026-12-10",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2264",
+      "title": "SJL1994 พบปัญหาการรันเลขที่เอกสารข้ามลำดับ",
+      "status": "To Do",
+      "due": "2026-12-02",
+      "updated": "2026-11-06",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2461",
+      "title": "SJL2154 ขอแก้ไขเมนู บันทึกข้อมูลรับเข้าเอกสาร ( หัวข้อระบบจัดส่ง)",
+      "status": "READY TO DEPLOY",
+      "due": null,
+      "updated": "2026-12-16",
+      "parent": null,
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 3149,
+          "base": "main"
+        },
+        {
+          "repo": "erp-frontend",
+          "label": "FE",
+          "number": 1769,
+          "base": "main"
+        }
+      ],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2462",
+      "title": "SJL2158 ขอแก้ไข Bug เมนูบันทึกจ่ายเอกสารออก และเพิ่มสิทธิ์เมนูรับเอกสารเข้าแผนก",
+      "status": "Smoke Test",
+      "due": null,
+      "updated": "2026-12-16",
+      "parent": null,
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 3160,
+          "base": "develop"
+        }
+      ],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2474",
+      "title": "CJK1202 AP_27_27 ระบบจัดการงานบัญชี>>ข้อมูลเจ้าหนี้>>รายงานวิเคราะห์อายุเจ้าหนี้การค้า",
+      "status": "To Do",
+      "due": null,
+      "updated": "2026-12-16",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2487",
+      "title": "SJL2185 ขอเพิ่มเอกสารแนบท้ายสัญญาสำหรับลูกค้าสัญชาติพม่า",
+      "status": "To Do",
+      "due": null,
+      "updated": "2026-12-16",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2486",
+      "title": "SJL2178 ใบสั่งซื้อPO",
+      "status": "To Do",
+      "due": null,
+      "updated": "2026-12-16",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2460",
+      "title": "SJL2084 ระบบงานทะเบียน / บันทึกทะเบียน",
+      "status": "READY TO DEPLOY",
+      "due": null,
+      "updated": "2026-12-16",
+      "parent": null,
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 3142,
+          "base": "main"
+        },
+        {
+          "repo": "erp-frontend",
+          "label": "FE",
+          "number": 1765,
+          "base": "main"
+        }
+      ],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2435",
+      "title": "SJL2148 , SJL2147 Change No.20_ Dashboard_Trad ทอง",
+      "status": "UAT",
+      "due": null,
+      "updated": "2026-12-16",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2482",
+      "title": "SJL2070 GL_16_01 เปลี่ยนสถานะสัญญา Write Off",
+      "status": "Smoke Test",
+      "due": null,
+      "updated": "2026-12-15",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2463",
+      "title": "CJK1203 ให้ระบบ Block ห้ามโอนสต๊อกและห้ามขายรถใหม่ HONDA/YAMHA สำหรับ สาขา Outlet สีคิ้ว,ศรีฐาน,โนนทัน,เมืองบุรีรัมย์",
+      "status": "Smoke Test",
+      "due": null,
+      "updated": "2026-12-15",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2437",
+      "title": "SJL2147 Chnge No.20_ Dashboard_Trad ทอง >>Write off",
+      "status": "UAT",
+      "due": null,
+      "updated": "2026-12-11",
+      "parent": "SE-2435",
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2456",
+      "title": "SJL2164 ระบบการจัดการด้านการเงิน>>ปิดยอดบัญชีธนาคาร/ปิด Pay in",
+      "status": "READY TO DEPLOY",
+      "due": null,
+      "updated": "2026-12-09",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2452",
+      "title": "SJL2162 AP_28_ ระบบงานภาษีมูลค่าเพิ่ม>จัดการภาษีซื้อประจำเดือน>>",
+      "status": "To Do",
+      "due": null,
+      "updated": "2026-12-04",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2443",
+      "title": "CJK1189 ระบบจัดการศูนย์บริการ ปิดงานซ่อม",
+      "status": "In Progress",
+      "due": null,
+      "updated": "2026-12-01",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2436",
+      "title": "555",
+      "status": "To Do",
+      "due": null,
+      "updated": "2026-11-27",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2430",
+      "title": "dashboard nrv2",
+      "status": "In Progress",
+      "due": null,
+      "updated": "2026-11-26",
+      "parent": "SE-2404",
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2431",
+      "title": "dashboard รายงาน",
+      "status": "In Progress",
+      "due": null,
+      "updated": "2026-11-26",
+      "parent": "SE-2404",
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2414",
+      "title": "dashboard งานซ่อม",
+      "status": "In Progress",
+      "due": null,
+      "updated": "2026-11-24",
+      "parent": "SE-2404",
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2413",
+      "title": "หน้า detail ของรถยึด (ในหน้า dashboard nrv1)",
+      "status": "In Progress",
+      "due": null,
+      "updated": "2026-11-24",
+      "parent": "SE-2404",
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2411",
+      "title": "dashboard nrv1",
+      "status": "In Progress",
+      "due": null,
+      "updated": "2026-11-20",
+      "parent": "SE-2404",
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2412",
+      "title": "ปิดบัญชี รถยึด R + auto FN",
+      "status": "In Progress",
+      "due": null,
+      "updated": "2026-11-20",
+      "parent": "SE-2404",
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2368",
+      "title": "[BE]:Send an Email Summary When an e‑Tax PDF SMS Run Completes",
+      "status": "In Progress",
+      "due": null,
+      "updated": "2026-11-12",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 17
+    },
+    {
+      "key": "SE-1622",
+      "title": "SJL1725 - การดึงข้อมูลประเภทธุรกิจ",
+      "status": "Smoke Test",
+      "due": null,
+      "updated": "2026-11-05",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2357",
+      "title": "CJK1182 คลังสินค้า (อะไหล่)",
+      "status": "UAT",
+      "due": null,
+      "updated": "2026-11-05",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-2274",
+      "title": "Create screen sale contract finan",
+      "status": "UAT",
+      "due": null,
+      "updated": "2026-10-26",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-1302",
+      "title": "SJL1593 - เบิกขออะไหล่คลังกลาง",
+      "status": "UAT",
+      "due": null,
+      "updated": "2026-10-17",
+      "parent": null,
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 1304,
+          "base": "main"
+        }
+      ],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-1229",
+      "title": "SJL1330 - รายงานนำส่ง NCB",
+      "status": "To Do",
+      "due": null,
+      "updated": "2026-10-04",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-1127",
+      "title": "SJL1502 - รหัสรายการ รับเงินจอง รับเงินดาวน์ รับค่างวด รับอื่นๆ",
+      "status": "UAT",
+      "due": null,
+      "updated": "2026-10-04",
+      "parent": null,
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 1267,
+          "base": "main"
+        },
+        {
+          "repo": "erp-frontend",
+          "label": "FE",
+          "number": 681,
+          "base": "main"
+        }
+      ],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-1208",
+      "title": "SJL1456 - ใบคำขอเช่าซื้อ-เพิ่มข้อมูลรูปภาพ",
+      "status": "UAT",
+      "due": null,
+      "updated": "2026-10-04",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    },
+    {
+      "key": "SE-1954",
+      "title": "SJL1834 - Report รายงาน บน App สินเชื่อ",
+      "status": "To Do",
+      "due": null,
+      "updated": "2026-10-04",
+      "parent": null,
+      "prs": [],
+      "uncommitted": 0
+    }
+  ],
+  "noCard": [
+    {
+      "branch": "feat/payment-tax-pagination",
+      "title": "feat(mstbillings): paged list endpoint for payment-tax [UAT]",
+      "opened": "2026-12-16",
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 3174,
+          "base": "develop"
+        },
+        {
+          "repo": "erp-frontend",
+          "label": "FE",
+          "number": 1788,
+          "base": "develop"
+        }
+      ],
+      "uncommitted": 0
+    },
+    {
+      "branch": "release/ol-vatno-only-taxable",
+      "title": "fix(output-tax): issue OL tax invoice numbers only to receipts with VAT",
+      "opened": "2026-12-14",
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 3135,
+          "base": "main"
+        }
+      ],
+      "uncommitted": 0
+    },
+    {
+      "branch": "fix/closejob-view-perf",
+      "title": "docs(servicereports): add closejob perf evidence and KB findings to test plan",
+      "opened": "2026-12-02",
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 3001,
+          "base": "develop"
+        },
+        {
+          "repo": "erp-frontend",
+          "label": "FE",
+          "number": 1679,
+          "base": "develop"
+        }
+      ],
+      "uncommitted": 0
+    },
+    {
+      "branch": "release/card-ap-opening-balance",
+      "title": "fix(contract): pick card AP opening balance by installment schedule",
+      "opened": "2026-10-30",
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 2703,
+          "base": "main"
+        }
+      ],
+      "uncommitted": 2
+    },
+    {
+      "branch": "release/wording-deposit-payment-tax",
+      "title": "fix(deposit-payment-tax): correct wording ใบจ่ายเงินมัด to ใบจ่ายเงิน…",
+      "opened": "2026-07-01",
+      "prs": [
+        {
+          "repo": "erp-frontend",
+          "label": "FE",
+          "number": 526,
+          "base": "main"
+        }
+      ],
+      "uncommitted": 0
+    },
+    {
+      "branch": "fix-bagde-status-output-tax-monthly",
+      "title": "column table by stocktype",
+      "opened": "2026-04-17",
+      "prs": [
+        {
+          "repo": "erp-frontend",
+          "label": "FE",
+          "number": 102,
+          "base": "main"
+        }
+      ],
+      "uncommitted": 0
+    },
+    {
+      "branch": "fix/jb-dtl-cascade-hijack",
+      "title": null,
+      "opened": null,
+      "prs": [],
+      "uncommitted": 1
+    },
+    {
+      "branch": "chore/commit-ticket-hooks",
+      "title": null,
+      "opened": null,
+      "prs": [],
+      "uncommitted": 4
+    },
+    {
+      "branch": "feat/wo-matured-aging",
+      "title": null,
+      "opened": null,
+      "prs": [],
+      "uncommitted": 5
+    }
+  ],
+  "closedWithPr": [
+    {
+      "key": "SE-2226",
+      "title": "SJL1955 - Dashboard PR&PO และ เพิ่มฟังก์ชันปิดใบ PR & PO",
+      "opened": "2026-12-03",
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 3013,
+          "base": "develop"
+        }
+      ]
+    },
+    {
+      "key": "SE-1450",
+      "title": "SJL1631 - คำนวณค่าเสื่อม",
+      "opened": "2026-08-04",
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 1368,
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "key": "SE-1465",
+      "title": "Hotfix - SJL1645 - ระบบจัดการคลังสินค้า",
+      "opened": "2026-07-25",
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 1318,
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "key": "SE-1462",
+      "title": "CJK1045 - การอนุมัติบันทึกคำขอเคลมประกัน",
+      "opened": "2026-07-22",
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 1284,
+          "base": "main"
+        },
+        {
+          "repo": "erp-frontend",
+          "label": "FE",
+          "number": 692,
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "key": "SE-624",
+      "title": "D - SJL1227 - ใบเสนอจ่าย TAX",
+      "opened": "2026-06-26",
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 1024,
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "key": "SE-666",
+      "title": "E - SJL1239 - บันทึกขอส่วนลดปิดสัญญา",
+      "opened": "2026-06-16",
+      "prs": [
+        {
+          "repo": "erp-backend",
+          "label": "BE",
+          "number": 908,
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "key": "SE-2283",
+      "title": "SJL2013 ระบบ Moto.OS ของดีลเลอร์ AB ระบบงานทะเบียน >> รับรถจดทะเบียน >> รับเรื่องจดทะเบียน(รถบริษัท)",
+      "opened": "2026-11-20",
+      "prs": [
+        {
+          "repo": "erp-frontend",
+          "label": "FE",
+          "number": 1600,
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "key": "SE-1193",
+      "title": "SJL1523 - รายงานลูกหนี้เช่าซื้อ-อนุมัติยึดสินค้าตามสัญญาเช่าซื้อ-แทปบันทึกยึด",
+      "opened": "2026-07-31",
+      "prs": [
+        {
+          "repo": "erp-frontend",
+          "label": "FE",
+          "number": 745,
+          "base": "develop"
+        }
+      ]
+    },
+    {
+      "key": "SE-1161",
+      "title": "SJL1588 - หน้าจัดการภาษีขาย",
+      "opened": "2026-07-22",
+      "prs": [
+        {
+          "repo": "erp-frontend",
+          "label": "FE",
+          "number": 694,
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "key": "SE-1179",
+      "title": "SJL1560 - รับทรัพย์สิน",
+      "opened": "2026-07-13",
+      "prs": [
+        {
+          "repo": "erp-frontend",
+          "label": "FE",
+          "number": 619,
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "key": "SE-665",
+      "title": "E - SJL1238 - หัวข้อระบบงานของกฏหมาย",
+      "opened": "2026-07-10",
+      "prs": [
+        {
+          "repo": "erp-frontend",
+          "label": "FE",
+          "number": 592,
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "key": "SE-823",
+      "title": "Extra - SJL1367 - บันทึกงานซ่อม แก้ไขราคาทุนซ่อม ที่ต้องบวกเพิ่มราคาทุนรถมือสอง",
+      "opened": "2026-06-16",
+      "prs": [
+        {
+          "repo": "erp-frontend",
+          "label": "FE",
+          "number": 447,
+          "base": "main"
+        }
+      ]
+    }
+  ]
+}

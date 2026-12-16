@@ -1,0 +1,207 @@
+:root {
+  --bg: #f3f5f6;
+  --panel: #ffffff;
+  --text: #1b2529;
+  --muted: #5a686e;
+  --line: #dde3e6;
+  --accent: #0b6b67;
+  --bad: #b3261e;
+  --warn: #855600;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12181b;
+    --panel: #1b2327;
+    --text: #e6ecee;
+    --muted: #9dabb1;
+    --line: #2e393e;
+    --accent: #6cc9c2;
+    --bad: #ff9a90;
+    --warn: #f0bd5c;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px 56px;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.6 'Leelawadee UI', 'Noto Sans Thai', 'Sukhumvit Set', Thonburi, sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.4;
+}
+
+header > p {
+  color: var(--muted);
+}
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1px;
+  margin: 20px 0 28px;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+nav a {
+  padding: 12px 14px;
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+nav b {
+  display: block;
+  color: var(--text);
+  font-size: 24px;
+}
+
+nav .failed b {
+  color: var(--bad);
+}
+
+section {
+  margin-bottom: 28px;
+  scroll-margin-top: 16px;
+}
+
+h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+h2 b {
+  color: var(--muted);
+}
+
+h2 small {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+#failed h2 {
+  color: var(--bad);
+}
+
+ul {
+  padding: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 110px;
+  gap: 16px;
+  padding: 11px 16px;
+}
+
+li + li {
+  border-top: 1px solid var(--line);
+}
+
+.key {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lead {
+  color: var(--muted);
+}
+
+.body p {
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.branch {
+  overflow-wrap: anywhere;
+}
+
+.child {
+  flex-basis: 100%;
+}
+
+.child .key {
+  font-weight: 400;
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.side {
+  text-align: right;
+}
+
+.due small {
+  display: block;
+  font-size: 13px;
+}
+
+.late {
+  color: var(--bad);
+}
+
+.none {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 20px 14px 40px;
+  }
+
+  li {
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+  }
+
+  .body {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .due small {
+    display: inline;
+    margin-left: 6px;
+  }
+}
