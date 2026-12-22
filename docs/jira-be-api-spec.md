@@ -39,16 +39,15 @@
 
 ---
 
-## 3. Auto-sync ตามสถานะ Jira (แนวทางที่ 2)
+## 3. Auto-sync ตามสถานะ Jira
 
-ทุกครั้งที่ Jira sync อัปเดตตาราง `jira_issues` หรือก่อนคืนข้อมูลใน `GET /api/work-order/board` ให้ตรวจงานใน `work_order_tasks` ที่ผูก `jira_key` ไว้ (`jira_key IS NOT NULL` และ `status != 'done'`):
+ก่อนคืนข้อมูลใน `GET /api/work-order/board` ให้ตรวจงานใน `work_order_tasks` ที่ผูก `jira_key` ไว้ (`jira_key IS NOT NULL` และ `status != 'done'`):
 
 | สถานะใน `jira_issues` | สถานะเดิมใน `work_order_tasks` | การเปลี่ยนอัตโนมัติ |
 |---|---|---|
-| `READY TO DEPLOY`, `Smoke Test`, `UAT` | `doing` หรือ `queued` | ย้ายเป็น `status = 'check'` แล้ว re-pack คิวหลัก `1..N` |
-| `UAT Fail`, `smoke test fail` | `check` | ดึงกลับคิวหลักที่ `rank = 1` (`doing`) แล้ว re-pack คิวหลัก `1..N` |
 | `CLOSED`, `Done` | `doing`, `queued`, หรือ `check` | ปิดเป็น `status = 'done'`, `done_at = NOW()` แล้ว re-pack คิวหลัก `1..N` |
 
+- การย้ายระหว่างคิวหลัก (`doing`/`queued`) กับหมวดรอตรวจ (`check`) ให้ควบคุมเองผ่าน Discord `/wo check` และ `/wo back` ทั้งหมด (ไม่ auto-ย้ายทับคำสั่งผู้ใช้)
 - งานแทรกที่ไม่มี `jira_key` จะไม่ถูก auto-sync และควบคุมผ่าน Discord `/wo` ตามปกติ
 
 ---
