@@ -8,9 +8,9 @@
 |---|---|
 | การ์ด Jira | `GET /api/work-order/board?assignee=ต้าต้า` → `jira[]` (จาก `jira-due-backend`, DB `jira_issues` @ `192.168.1.44`) |
 | งานแทรก | endpoint เดียวกัน → `tasks[]` (ตาราง `work_order_tasks` ใน DB เดียวกัน) |
-| PR ค้าง / ไฟล์ยังไม่ commit | `src/tasks.json` (snapshot ที่ดึงด้วย `gh`) — API ไม่มีข้อมูลส่วนนี้ |
+| PR ที่เปิดอยู่ + สถานะรีวิว | endpoint เดียวกัน → `prReviews` (`jira-be/docs/PR-REVIEW-STATUS.md`) |
 
-`/api/work-order/board` คืน payload เดียวเพื่อลด round-trip: `{ asOf, assignee, jira: [...], tasks: [...] }`
+`/api/work-order/board` คืน payload เดียวเพื่อลด round-trip: `{ asOf, assignee, jira: [...], tasks: [...], prReviews }`
 
 ### API ที่ใช้
 
