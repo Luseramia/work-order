@@ -288,6 +288,41 @@ h1 {
   border-left: 3px solid var(--warn);
 }
 
+.review-section {
+  margin-bottom: 28px;
+}
+
+.review-label {
+  color: var(--bad);
+}
+
+.dot-review {
+  background: var(--bad);
+}
+
+.card.is-review {
+  border-left: 3px solid var(--bad);
+}
+
+.review-pill {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--bad-soft);
+  color: var(--bad);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.review-notice {
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: 13px;
+}
+
 .check-section {
   margin-top: 32px;
 }
@@ -501,9 +536,19 @@ h1 {
   background: var(--info-soft);
 }
 
-.chip.warn-chip {
-  color: var(--warn);
-  background: var(--warn-soft);
+.chip.pr-fix {
+  color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.chip.pr-wait {
+  color: var(--purple);
+  background: var(--purple-soft);
+}
+
+.chip.pr-clear {
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .card-foot {

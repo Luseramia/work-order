@@ -1,3 +1,4 @@
+import { indexReviews } from './pr-reviews.js';
 import snapshot from './tasks.json';
 
 const API_BASE = import.meta.env.VITE_API_BASE ?? '';
@@ -17,6 +18,7 @@ const TAB_STORAGE_KEY = 'work-order:tab';
 
 let activeTab = sessionStorage.getItem(TAB_STORAGE_KEY) === 'jira' ? 'jira' : 'order';
 let cachedBoard = null;
+let reviews = indexReviews(null);
 
 const el = (tag, className, ...children) => {
   const node = document.createElement(tag);
@@ -43,12 +45,19 @@ const formatDay = (iso) => new Date(`${iso}T00:00`).toLocaleDateString('th-TH', 
 const daysLate = (iso) => Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(`${iso}T00:00`)) / 86400000);
 const byDue = (a, b) => (a.dueDate ?? '9999').localeCompare(b.dueDate ?? '9999') || (b.key ?? '').localeCompare(a.key ?? '');
 
-const prMap = new Map(
-  [...(snapshot.tasks ?? []), ...(snapshot.noCard ?? []), ...(snapshot.closedWithPr ?? [])].map((t) => [t.key, t]),
-);
+const formatTime = (iso) => new Date(iso).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
 
-const prList = (prs) =>
-  (prs ?? []).map((pr) => link(`${snapshot.githubUrl}${pr.repo}/pull/${pr.number}`, 'chip pr', `PR ${pr.label} #${pr.number} → ${pr.base}`));
+const askText = (pr) => (pr.kind === 'question' ? 'มีคำถามรอตอบ' : 'มีรีวิวต้องแก้');
+
+const prChip = (pr) => {
+  const name = `PR ${pr.repoLabel} #${pr.number}`;
+  if (pr.state === 'needs_fix') return link(pr.commentUrl ?? pr.url, 'chip pr-fix', `${name} ${askText(pr)}`);
+  if (pr.state === 'waiting_review') return link(pr.url, 'chip pr-wait', `${name} รอรีวิวซ้ำ`);
+  if (pr.state === 'clear') return link(pr.url, 'chip pr-clear', `${name} รีวิวผ่าน`);
+  return link(pr.url, 'chip pr', `${name} → ${pr.base}`);
+};
+
+const prChips = (jiraKey) => (reviews.byKey.get(jiraKey) ?? []).map(prChip);
 
 const due = (iso, showNone = false) => {
   if (!iso) return showNone ? el('span', 'due none', 'ไม่มีกำหนด') : null;
@@ -106,7 +115,6 @@ const orderCard = (task, index, jiraMap) => {
   const rank = index + 1;
   const isCurrent = rank === 1;
   const jiraIssue = task.jiraKey ? jiraMap.get(task.jiraKey) : null;
-  const extra = task.jiraKey ? prMap.get(task.jiraKey) : null;
 
   const title = task.title || jiraIssue?.summary || task.jiraKey || '—';
   const dueDate = task.dueDate || jiraIssue?.dueDate || null;
@@ -119,10 +127,7 @@ const orderCard = (task, index, jiraMap) => {
     jiraIssue?.status ? el('span', 'status-pill', jiraIssue.status) : null,
   ].filter(Boolean);
 
-  const tags = [
-    ...prList(extra?.prs),
-    extra?.uncommitted ? el('span', 'chip warn-chip', `ยังไม่ commit ${extra.uncommitted} ไฟล์`) : null,
-  ].filter(Boolean);
+  const tags = prChips(task.jiraKey);
 
   const dueNode = due(dueDate);
 
@@ -149,7 +154,6 @@ const orderCard = (task, index, jiraMap) => {
 
 const checkCard = (task, jiraMap) => {
   const jiraIssue = task.jiraKey ? jiraMap.get(task.jiraKey) : null;
-  const extra = task.jiraKey ? prMap.get(task.jiraKey) : null;
 
   const title = task.title || jiraIssue?.summary || task.jiraKey || '—';
   const dueDate = task.dueDate || jiraIssue?.dueDate || null;
@@ -159,10 +163,7 @@ const checkCard = (task, jiraMap) => {
     jiraIssue?.status ? el('span', 'status-pill', jiraIssue.status) : null,
   ].filter(Boolean);
 
-  const tags = [
-    ...prList(extra?.prs),
-    extra?.uncommitted ? el('span', 'chip warn-chip', `ยังไม่ commit ${extra.uncommitted} ไฟล์`) : null,
-  ].filter(Boolean);
+  const tags = prChips(task.jiraKey);
 
   const dueNode = due(dueDate);
 
@@ -183,13 +184,9 @@ const checkCard = (task, jiraMap) => {
 };
 
 const jiraCard = (issue, groupId, orderRankMap, checkKeys) => {
-  const extra = prMap.get(issue.key);
   const rank = orderRankMap.get(issue.key);
   const inCheck = !rank && checkKeys.has(issue.key);
-  const tags = [
-    ...prList(extra?.prs),
-    extra?.uncommitted ? el('span', 'chip warn-chip', `ยังไม่ commit ${extra.uncommitted} ไฟล์`) : null,
-  ].filter(Boolean);
+  const tags = prChips(issue.key);
 
   return el(
     'article',
@@ -224,12 +221,55 @@ const jiraSection = (id, name, count, cards) => {
   return node;
 };
 
+const reviewCard = (pr, ordered, checking) => {
+  const onCard = (t) => pr.jiraKeys.includes(t.jiraKey);
+  const rank = ordered.findIndex(onCard) + 1;
+  const place = rank ? `อยู่ในคิว #${rank}` : checking.some(onCard) ? 'อยู่ในรอตรวจ' : 'ไม่อยู่ในคิว';
+
+  return el(
+    'article',
+    'card is-review',
+    el(
+      'div',
+      'card-top',
+      el('span', 'review-pill', askText(pr)),
+      el('div', 'top-meta', ...pr.jiraKeys.map((key) => link(snapshot.jiraUrl + key, 'jira-key', key)), el('span', 'status-pill', place)),
+    ),
+    el('h3', 'card-title', pr.title),
+    el(
+      'div',
+      'card-tags',
+      link(pr.url, 'chip pr', `PR ${pr.repoLabel} #${pr.number} → ${pr.base}`),
+      pr.commentUrl ? link(pr.commentUrl, 'chip pr-fix', 'อ่านรีวิว') : null,
+    ),
+    pr.commentedAt ? el('div', 'card-foot', el('span', 'due', `${pr.reviewer ?? 'ผู้รีวิว'} · ${formatTime(pr.commentedAt)}`)) : null,
+  );
+};
+
+const reviewNotice = () => {
+  if (reviews.notice === 'missing') return el('p', 'review-notice', 'ยังไม่มีข้อมูลรีวิว PR');
+  if (reviews.notice === 'stale') return el('p', 'review-notice', `ข้อมูลรีวิว PR ค้างตั้งแต่ ${formatTime(reviews.syncedAt)} อาจไม่ตรงกับ GitHub`);
+  return null;
+};
+
+const reviewSection = (ordered, checking) =>
+  reviews.todo.length
+    ? el(
+        'section',
+        'review-section',
+        el('h2', 'section-label review-label', el('span', 'dot dot-review'), 'รีวิวให้แก้', el('span', 'count-pill', String(reviews.todo.length))),
+        el('div', 'card-grid', ...reviews.todo.map((pr) => reviewCard(pr, ordered, checking))),
+      )
+    : null;
+
 const renderOrderTab = (ordered, checking, jiraMap) => {
+  const review = [reviewNotice(), reviewSection(ordered, checking)];
   if (!ordered.length && !checking.length) {
-    return [el('div', 'empty-state', 'ยังไม่มีลำดับงาน')];
+    return [...review, el('div', 'empty-state', 'ยังไม่มีลำดับงาน')];
   }
   const [current, ...upcoming] = ordered;
   return [
+    ...review,
     current ? el('section', 'current-section', orderCard(current, 0, jiraMap)) : null,
     upcoming.length
       ? el(
@@ -308,6 +348,7 @@ const tabButton = (id, label, count) => {
 };
 
 const draw = (board) => {
+  reviews = indexReviews(board.prReviews);
   const allJira = board.jira ?? [];
   const jira = allJira.filter((i) => !HIDDEN_STATUSES.includes(i.status));
   const jiraMap = new Map(allJira.map((issue) => [issue.key, issue]));
@@ -335,12 +376,12 @@ const draw = (board) => {
         el(
           'p',
           'updated-at',
-          `อัปเดต ${new Date(board.asOf).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' })}`,
+          `อัปเดต ${formatTime(board.asOf)}`,
         ),
       ),
       tabs,
     ),
-    el('main', '', ...mainContent),
+    el('main', '', ...mainContent.filter(Boolean)),
   );
 };
 
